@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Diet Planner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f8f4;
+            padding: 30px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        h1 {
+            color: #238653;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #238653;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #eef8f0;
+            white-space: pre-wrap;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>AI Diet Planner</h1>
+    <p>Create your healthy meal plan with AI.</p>
+
+    <form action="/generate" method="POST">
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Age</label>
+        <input type="number" name="age" min="1" required>
+
+        <label>Food Preference</label>
+        <select name="preference" required>
+            <option value="Vegetarian">Vegetarian</option>
+            <option value="Non-Vegetarian">Non-Vegetarian</option>
+        </select>
+
+        <label>Health Goal</label>
+        <select name="goal" required>
+            <option value="Healthy Eating">Healthy Eating</option>
+            <option value="Weight Loss">Weight Loss</option>
+            <option value="Weight Gain">Weight Gain</option>
+        </select>
+
+        <label>Food Allergies</label>
+        <input type="text" name="allergies"
+               placeholder="Write None if you have no allergies">
+
+        <label>Activity Level</label>
+        <select name="activity" required>
+            <option value="Low">Low</option>
+            <option value="Moderate">Moderate</option>
+            <option value="High">High</option>
+        </select>
+
+        <button type="submit">Generate My Diet Plan</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if diet_plan %}
+        <div class="result">
+            <h2>Your Diet Plan, {{ user_name }}!</h2>
+            {{ diet_plan }}
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>
